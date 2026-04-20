@@ -9,7 +9,7 @@ const CATEGORY = 'tumbledryers20232534';
 
 export class TumbleDryers2023Resource extends BaseResource {
   search(params?: TumbleDryer2023SearchParams): Promise<Page<TumbleDryer2023>> {
-    return this.searchCategory<TumbleDryer2023, TumbleDryer2023SearchParams>(CATEGORY, params);
+    return this.searchCategory<TumbleDryer2023>(CATEGORY, params);
   }
 
   getById(id: number): Promise<TumbleDryer2023> {

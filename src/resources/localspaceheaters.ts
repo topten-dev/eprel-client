@@ -9,7 +9,7 @@ const CATEGORY = 'localspaceheaters';
 
 export class LocalSpaceHeatersResource extends BaseResource {
   search(params?: LocalSpaceHeaterSearchParams): Promise<Page<LocalSpaceHeater>> {
-    return this.searchCategory<LocalSpaceHeater, LocalSpaceHeaterSearchParams>(CATEGORY, params);
+    return this.searchCategory<LocalSpaceHeater>(CATEGORY, params);
   }
 
   getById(id: number): Promise<LocalSpaceHeater> {

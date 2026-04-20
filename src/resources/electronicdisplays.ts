@@ -9,7 +9,7 @@ const CATEGORY = 'electronicdisplays';
 
 export class ElectronicDisplaysResource extends BaseResource {
   search(params?: ElectronicDisplaySearchParams): Promise<Page<ElectronicDisplay>> {
-    return this.searchCategory<ElectronicDisplay, ElectronicDisplaySearchParams>(CATEGORY, params);
+    return this.searchCategory<ElectronicDisplay>(CATEGORY, params);
   }
 
   getById(id: number): Promise<ElectronicDisplay> {

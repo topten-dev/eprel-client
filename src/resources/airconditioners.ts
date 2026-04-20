@@ -9,7 +9,7 @@ const CATEGORY = 'airconditioners';
 
 export class AirConditionersResource extends BaseResource {
   search(params?: AirConditionerSearchParams): Promise<Page<AirConditioner>> {
-    return this.searchCategory<AirConditioner, AirConditionerSearchParams>(CATEGORY, params);
+    return this.searchCategory<AirConditioner>(CATEGORY, params);
   }
 
   getById(id: number): Promise<AirConditioner> {

@@ -9,7 +9,7 @@ const CATEGORY = 'tyres';
 
 export class TyresResource extends BaseResource {
   search(params?: TyreSearchParams): Promise<Page<Tyre>> {
-    return this.searchCategory<Tyre, TyreSearchParams>(CATEGORY, params);
+    return this.searchCategory<Tyre>(CATEGORY, params);
   }
 
   getById(id: number): Promise<Tyre> {

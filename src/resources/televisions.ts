@@ -9,7 +9,7 @@ const CATEGORY = 'televisions';
 
 export class TelevisionsResource extends BaseResource {
   search(params?: TelevisionSearchParams): Promise<Page<Television>> {
-    return this.searchCategory<Television, TelevisionSearchParams>(CATEGORY, params);
+    return this.searchCategory<Television>(CATEGORY, params);
   }
 
   getById(id: number): Promise<Television> {

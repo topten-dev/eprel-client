@@ -9,7 +9,7 @@ const CATEGORY = 'refrigeratingappliancesdirectsalesfunction';
 
 export class DirectSalesRefrigerationResource extends BaseResource {
   search(params?: DirectSalesRefrigerationSearchParams): Promise<Page<DirectSalesRefrigerationAppliance>> {
-    return this.searchCategory<DirectSalesRefrigerationAppliance, DirectSalesRefrigerationSearchParams>(CATEGORY, params);
+    return this.searchCategory<DirectSalesRefrigerationAppliance>(CATEGORY, params);
   }
 
   getById(id: number): Promise<DirectSalesRefrigerationAppliance> {

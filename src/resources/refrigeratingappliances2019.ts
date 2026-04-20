@@ -9,7 +9,7 @@ const CATEGORY = 'refrigeratingappliances2019';
 
 export class RefrigeratingAppliances2019Resource extends BaseResource {
   search(params?: RefrigeratingAppliance2019SearchParams): Promise<Page<RefrigeratingAppliance2019>> {
-    return this.searchCategory<RefrigeratingAppliance2019, RefrigeratingAppliance2019SearchParams>(CATEGORY, params);
+    return this.searchCategory<RefrigeratingAppliance2019>(CATEGORY, params);
   }
 
   getById(id: number): Promise<RefrigeratingAppliance2019> {

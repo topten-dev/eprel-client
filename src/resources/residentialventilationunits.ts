@@ -9,7 +9,7 @@ const CATEGORY = 'residentialventilationunits';
 
 export class ResidentialVentilationUnitsResource extends BaseResource {
   search(params?: ResidentialVentilationUnitSearchParams): Promise<Page<ResidentialVentilationUnit>> {
-    return this.searchCategory<ResidentialVentilationUnit, ResidentialVentilationUnitSearchParams>(CATEGORY, params);
+    return this.searchCategory<ResidentialVentilationUnit>(CATEGORY, params);
   }
 
   getById(id: number): Promise<ResidentialVentilationUnit> {

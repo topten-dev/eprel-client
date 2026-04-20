@@ -9,7 +9,7 @@ const CATEGORY = 'lightsources';
 
 export class LightSourcesResource extends BaseResource {
   search(params?: LightSourceSearchParams): Promise<Page<LightSource>> {
-    return this.searchCategory<LightSource, LightSourceSearchParams>(CATEGORY, params);
+    return this.searchCategory<LightSource>(CATEGORY, params);
   }
 
   getById(id: number): Promise<LightSource> {

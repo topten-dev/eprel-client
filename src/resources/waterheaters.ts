@@ -9,7 +9,7 @@ const CATEGORY = 'waterheaters';
 
 export class WaterHeatersResource extends BaseResource {
   search(params?: WaterHeaterSearchParams): Promise<Page<WaterHeater>> {
-    return this.searchCategory<WaterHeater, WaterHeaterSearchParams>(CATEGORY, params);
+    return this.searchCategory<WaterHeater>(CATEGORY, params);
   }
 
   getById(id: number): Promise<WaterHeater> {

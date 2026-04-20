@@ -9,7 +9,7 @@ const CATEGORY = 'washingmachines2019';
 
 export class WashingMachines2019Resource extends BaseResource {
   search(params?: WashingMachine2019SearchParams): Promise<Page<WashingMachine2019>> {
-    return this.searchCategory<WashingMachine2019, WashingMachine2019SearchParams>(CATEGORY, params);
+    return this.searchCategory<WashingMachine2019>(CATEGORY, params);
   }
 
   getById(id: number): Promise<WashingMachine2019> {

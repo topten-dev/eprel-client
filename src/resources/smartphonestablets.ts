@@ -9,7 +9,7 @@ const CATEGORY = 'smartphonestablets20231669';
 
 export class SmartphonesTabletsResource extends BaseResource {
   search(params?: SmartphoneTabletSearchParams): Promise<Page<SmartphoneTablet>> {
-    return this.searchCategory<SmartphoneTablet, SmartphoneTabletSearchParams>(CATEGORY, params);
+    return this.searchCategory<SmartphoneTablet>(CATEGORY, params);
   }
 
   getById(id: number): Promise<SmartphoneTablet> {

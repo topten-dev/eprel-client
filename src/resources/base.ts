@@ -44,7 +44,7 @@ export abstract class BaseResource {
       }
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), this.config.timeout);
+      const timeoutId = setTimeout(() => { controller.abort(); }, this.config.timeout);
 
       try {
         const response = await this.config.fetch(url.toString(), {
@@ -111,9 +111,9 @@ export abstract class BaseResource {
     throw lastError ?? new Error('Request failed');
   }
 
-  protected async searchCategory<T, P extends BaseSearchParams = BaseSearchParams>(
+  protected async searchCategory<T>(
     category: string,
-    params?: P,
+    params?: BaseSearchParams,
   ): Promise<Page<T>> {
     const flat: Record<string, string | number | boolean | undefined> = {};
     if (params) {
@@ -127,6 +127,6 @@ export abstract class BaseResource {
   }
 
   protected async getByIdInCategory<T>(category: string, id: number): Promise<T> {
-    return this.request<T>(`/products/${category}/${id}`);
+    return this.request<T>(`/products/${category}/${id.toString()}`);
   }
 }
