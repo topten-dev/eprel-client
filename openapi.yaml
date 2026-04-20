@@ -717,11 +717,9 @@ components:
       properties:
         size:
           type: integer
-          default: 25
           minimum: 1
         page:
           type: integer
-          default: 0
           minimum: 0
         sort:
           type: string
@@ -732,7 +730,7 @@ components:
           enum: [ASC, DESC]
         onMarket:
           type: boolean
-          default: true
+          description: When false, includes models no longer placed on the market. Defaults to true.
 
     # ------------------------------------------------------------------
     # Dishwashers (Regulation (EU) 2019/2017)
