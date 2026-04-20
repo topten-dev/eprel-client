@@ -47,6 +47,9 @@ web_modules/
 # TypeScript cache
 *.tsbuildinfo
 
+# Generated — run `npm run codegen` to rebuild
+src/generated/schema.ts
+
 # Optional npm cache directory
 .npm
 

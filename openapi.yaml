@@ -1,0 +1,1382 @@
+openapi: "3.1.0"
+
+info:
+  title: EPREL Public API
+  description: |
+    European Product Registry for Energy Labelling – Public API.
+
+    **This file is the source of truth for all TypeScript types in eprel-client.**
+
+    After editing this file run `npm run codegen` to regenerate `src/generated/schema.ts`.
+
+    Sections marked `# TODO` need to be verified and populated from the private API
+    Excel documentation before they can be used in production.
+  version: 0.1.0
+  contact:
+    url: https://eprel.ec.europa.eu/screen/requestpublicapikey
+  license:
+    name: API Terms and Conditions
+    url: https://ec.europa.eu/assets/move-ener/eprel/EPREL%20Public/Public%20API%20Term%20and%20Conditions/API_TERMS_AND_CONDITIONS_EN.pdf
+
+servers:
+  - url: https://eprel.ec.europa.eu/api
+    description: Production
+
+security:
+  - ApiKeyQuery: []
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+  /product-groups:
+    get:
+      operationId: listProductGroups
+      summary: List all registered product groups
+      description: Does not require authentication.
+      security: []
+      responses:
+        "200":
+          description: Array of all product groups
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductGroup"
+
+  /products/dishwashers2019:
+    get:
+      operationId: searchDishwashers2019
+      summary: Search household dishwashers – Regulation (EU) 2019/2017
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dishwasher2019Page"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/dishwashers2019/{id}:
+    get:
+      operationId: getDishwasher2019ById
+      summary: Get a single dishwasher by EPREL registration number
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Dishwasher model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dishwasher2019"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/washingmachines2019:
+    get:
+      operationId: searchWashingMachines2019
+      summary: Search household washing machines – Regulation (EU) 2019/2014
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WashingMachine2019Page"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/washingmachines2019/{id}:
+    get:
+      operationId: getWashingMachine2019ById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Washing machine model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WashingMachine2019"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/washerdriers2019:
+    get:
+      operationId: searchWasherDriers2019
+      summary: Search household washer-dryers – Regulation (EU) 2019/2014
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WasherDrier2019Page"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/washerdriers2019/{id}:
+    get:
+      operationId: getWasherDrier2019ById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Washer-dryer model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WasherDrier2019"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/refrigeratingappliances2019:
+    get:
+      operationId: searchRefrigeratingAppliances2019
+      summary: Search refrigerating appliances – Regulation (EU) 2019/2016
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RefrigeratingAppliance2019Page"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/refrigeratingappliances2019/{id}:
+    get:
+      operationId: getRefrigeratingAppliance2019ById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Refrigerating appliance model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RefrigeratingAppliance2019"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/electronicdisplays:
+    get:
+      operationId: searchElectronicDisplays
+      summary: Search electronic displays – Regulation (EU) 2019/2013
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ElectronicDisplayPage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/electronicdisplays/{id}:
+    get:
+      operationId: getElectronicDisplayById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Electronic display model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ElectronicDisplay"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/lightsources:
+    get:
+      operationId: searchLightSources
+      summary: Search light sources – Regulation (EU) 2019/2015
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LightSourcePage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/lightsources/{id}:
+    get:
+      operationId: getLightSourceById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Light source model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LightSource"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/tyres:
+    get:
+      operationId: searchTyres
+      summary: Search tyres – Regulation (EU) 2020/740
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TyrePage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/tyres/{id}:
+    get:
+      operationId: getTyreById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Tyre model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tyre"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/airconditioners:
+    get:
+      operationId: searchAirConditioners
+      summary: Search air conditioners – Regulation (EU) 626/2011
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AirConditionerPage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/airconditioners/{id}:
+    get:
+      operationId: getAirConditionerById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Air conditioner model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AirConditioner"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/televisions:
+    get:
+      operationId: searchTelevisions
+      summary: Search televisions – Regulation (EU) 1062/2010
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TelevisionPage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/televisions/{id}:
+    get:
+      operationId: getTelevisionById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Television model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Television"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/tumbledryers20232534:
+    get:
+      operationId: searchTumbleDryers2023
+      summary: Search household tumble dryers – Regulation (EU) 2023/2534
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TumbleDryer2023Page"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/tumbledryers20232534/{id}:
+    get:
+      operationId: getTumbleDryer2023ById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Tumble dryer model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TumbleDryer2023"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/spaceheaters:
+    get:
+      operationId: searchSpaceHeaters
+      summary: Search space heaters – Regulation (EU) 811/2013
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SpaceHeaterPage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/spaceheaters/{id}:
+    get:
+      operationId: getSpaceHeaterById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Space heater model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SpaceHeater"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/waterheaters:
+    get:
+      operationId: searchWaterHeaters
+      summary: Search water heaters – Regulation (EU) 812/2013
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WaterHeaterPage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/waterheaters/{id}:
+    get:
+      operationId: getWaterHeaterById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Water heater model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WaterHeater"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/refrigeratingappliancesdirectsalesfunction:
+    get:
+      operationId: searchDirectSalesRefrigeration
+      summary: Search refrigerating appliances with a direct sales function – Regulation (EU) 2019/2018
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DirectSalesRefrigerationPage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/refrigeratingappliancesdirectsalesfunction/{id}:
+    get:
+      operationId: getDirectSalesRefrigerationById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Direct-sales refrigerating appliance model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DirectSalesRefrigeration"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/smartphonestablets20231669:
+    get:
+      operationId: searchSmartphonesTablets
+      summary: Search smartphones and slate tablets – Regulation (EU) 2023/1669
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SmartphoneTabletPage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/smartphonestablets20231669/{id}:
+    get:
+      operationId: getSmartphoneTabletById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Smartphone or tablet model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SmartphoneTablet"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/residentialventilationunits:
+    get:
+      operationId: searchResidentialVentilationUnits
+      summary: Search residential ventilation units – Regulation (EU) 1254/2014
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResidentialVentilationUnitPage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/residentialventilationunits/{id}:
+    get:
+      operationId: getResidentialVentilationUnitById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Residential ventilation unit model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResidentialVentilationUnit"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /products/localspaceheaters:
+    get:
+      operationId: searchLocalSpaceHeaters
+      summary: Search local space heaters – Regulation (EU) 2015/1186
+      parameters:
+        - $ref: "#/components/parameters/size"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/onMarket"
+        # TODO: add category-specific query params once verified from Excel docs
+      responses:
+        "200":
+          description: Paginated list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LocalSpaceHeaterPage"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /products/localspaceheaters/{id}:
+    get:
+      operationId: getLocalSpaceHeaterById
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Local space heater model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LocalSpaceHeater"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+# ---------------------------------------------------------------------------
+# Components
+# ---------------------------------------------------------------------------
+components:
+  securitySchemes:
+    ApiKeyQuery:
+      type: apiKey
+      in: query
+      name: key
+      description: EPREL Public API key. Request at https://eprel.ec.europa.eu/screen/requestpublicapikey
+
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      description: EPREL registration number.
+      schema:
+        type: integer
+
+    size:
+      name: size
+      in: query
+      description: Number of results per page.
+      schema:
+        type: integer
+        default: 25
+        minimum: 1
+
+    page:
+      name: page
+      in: query
+      description: Zero-based page index.
+      schema:
+        type: integer
+        default: 0
+        minimum: 0
+
+    onMarket:
+      name: onMarket
+      in: query
+      description: When false, includes models no longer placed on the market.
+      schema:
+        type: boolean
+        default: true
+
+  responses:
+    Unauthorized:
+      description: Invalid or missing API key.
+    NotFound:
+      description: Resource not found.
+    RateLimited:
+      description: Rate limit exceeded.
+
+  schemas:
+    # ------------------------------------------------------------------
+    # Common / shared
+    # ------------------------------------------------------------------
+
+    ProductGroup:
+      type: object
+      required: [code, url_code, name, regulation]
+      properties:
+        code:
+          type: string
+          description: Internal category code (e.g. HOUSEHOLD_DISHWASHER_2019).
+        url_code:
+          type: string
+          description: URL slug used in API paths (e.g. dishwashers2019).
+        name:
+          type: string
+          description: Human-readable category name.
+        regulation:
+          type: string
+          description: Applicable EU regulation reference.
+
+    EnergyClass:
+      type: string
+      description: EU energy efficiency class.
+      enum: [A, B, C, D, E, F, G]
+
+    NoiseClass:
+      type: string
+      description: Airborne acoustical noise emission class.
+      enum: [A, B, C, D]
+
+    FiveStepClass:
+      type: string
+      description: Five-step performance class (used for tyres, etc.).
+      enum: [A, B, C, D, E]
+
+    InstallationType:
+      type: string
+      description: Installation type for household appliances.
+      # TODO: verify exact string values returned by the API (BUILT_IN vs built-in, etc.)
+      enum: [BUILT_IN, FREE_STANDING]
+
+    BaseProduct:
+      type: object
+      description: Fields present on every EPREL product registration.
+      required:
+        - eprelRegistrationNumber
+        - supplierOrTrademark
+        - modelIdentifier
+      properties:
+        eprelRegistrationNumber:
+          type: integer
+          description: Unique EPREL registration number.
+        supplierOrTrademark:
+          type: string
+        modelIdentifier:
+          type: string
+        onMarketStartDate:
+          type: ["string", "null"]
+          format: date
+        onMarketEndDate:
+          type: ["string", "null"]
+          format: date
+
+    # Pagination query params used as a schema for SearchParams types.
+    # Not referenced in paths directly – kept here as a shared base for
+    # category-specific SearchParams schemas.
+    PaginationParams:
+      type: object
+      properties:
+        size:
+          type: integer
+          default: 25
+          minimum: 1
+        page:
+          type: integer
+          default: 0
+          minimum: 0
+        sort:
+          type: string
+          description: Field name to sort by.
+          # TODO: verify supported sort fields per category
+        order:
+          type: string
+          enum: [ASC, DESC]
+        onMarket:
+          type: boolean
+          default: true
+
+    # ------------------------------------------------------------------
+    # Dishwashers (Regulation (EU) 2019/2017)
+    # ------------------------------------------------------------------
+
+    Dishwasher2019:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - installationType (Built-in / Free-standing)
+            #   - dimensions (width, height, depth)
+            #   - ratedCapacity (place settings)
+            #   - programmeDuration (eco programme, minutes)
+            #   - energyConsumption (kWh per 100 cycles)
+            #   - waterConsumption (litres per cycle)
+            #   - noiseEmission (dB)
+            #   - noiseClass
+            #   - smartAppliance (boolean)
+
+    Dishwasher2019SearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names from private API docs / Excel
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    Dishwasher2019Page:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/Dishwasher2019"
+
+    # ------------------------------------------------------------------
+    # Washing machines (Regulation (EU) 2019/2014)
+    # ------------------------------------------------------------------
+
+    WashingMachine2019:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - installationType
+            #   - dimensions
+            #   - ratedCapacity (kg)
+            #   - energyConsumption (kWh / 100 cycles)
+            #   - waterConsumption (litres / cycle)
+            #   - noiseEmission (wash / spin, dB)
+            #   - noiseClass
+            #   - smartAppliance
+
+    WashingMachine2019SearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    WashingMachine2019Page:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/WashingMachine2019"
+
+    # ------------------------------------------------------------------
+    # Washer-dryers (Regulation (EU) 2019/2014)
+    # ------------------------------------------------------------------
+
+    WasherDrier2019:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - installationType
+            #   - dimensions
+            #   - ratedWashingCapacity (kg)
+            #   - ratedDryingCapacity (kg)
+            #   - energyConsumptionCombined (kWh / 100 cycles)
+            #   - energyConsumptionWashOnly (kWh / 100 cycles)
+            #   - waterConsumption
+            #   - noiseEmission
+            #   - noiseClass
+            #   - smartAppliance
+
+    WasherDrier2019SearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    WasherDrier2019Page:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/WasherDrier2019"
+
+    # ------------------------------------------------------------------
+    # Refrigerating appliances (Regulation (EU) 2019/2016)
+    # ------------------------------------------------------------------
+
+    RefrigeratingAppliance2019:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - category (refrigerator, freezer, fridge-freezer, wine storage, etc.)
+            #   - totalVolume (litres)
+            #   - freshFoodVolume (litres)
+            #   - frozenFoodVolume (litres)
+            #   - annualEnergyConsumption (kWh)
+            #   - climateClass
+            #   - noiseEmission (dB)
+            #   - noiseClass
+
+    RefrigeratingAppliance2019SearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    RefrigeratingAppliance2019Page:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/RefrigeratingAppliance2019"
+
+    # ------------------------------------------------------------------
+    # Electronic displays (Regulation (EU) 2019/2013)
+    # ------------------------------------------------------------------
+
+    ElectronicDisplay:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - visibleScreenDiagonal (cm)
+            #   - resolution
+            #   - panelTechnology
+            #   - onModePower (W)
+            #   - annualEnergyConsumption (kWh)
+            #   - standbyPower (W)
+
+    ElectronicDisplaySearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    ElectronicDisplayPage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/ElectronicDisplay"
+
+    # ------------------------------------------------------------------
+    # Light sources (Regulation (EU) 2019/2015)
+    # ------------------------------------------------------------------
+
+    LightSource:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - technology (LED, OLED, fluorescent, etc.)
+            #   - lightSourceType (directional, non-directional, etc.)
+            #   - ratedPower (W)
+            #   - ratedLuminousFlux (lm)
+            #   - correlatedColourTemperature (K)
+            #   - colourRenderingIndex
+            #   - ratedLifetime (hours)
+
+    LightSourceSearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    LightSourcePage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/LightSource"
+
+    # ------------------------------------------------------------------
+    # Tyres (Regulation (EU) 2020/740)
+    # ------------------------------------------------------------------
+
+    Tyre:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            # TODO: populate fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - tyreClass (C1/C2/C3)
+            #   - tyreSizeDesignation (e.g. 225/45 R17)
+            #   - fuelEfficiencyClass (A-E)
+            #   - wetGripClass (A-E)
+            #   - externalRollingNoiseClass (A-C)
+            #   - externalRollingNoise (dB)
+            #   - snowGrip (boolean, 3PMSF symbol)
+            #   - iceGrip (boolean)
+
+    TyreSearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+
+    TyrePage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/Tyre"
+
+    # ------------------------------------------------------------------
+    # Air conditioners (Regulation (EU) 626/2011)
+    # ------------------------------------------------------------------
+
+    AirConditioner:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            # TODO: populate fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - type (single-split, multi-split, single-duct, double-duct)
+            #   - ratedCoolingCapacity (kW)
+            #   - seer (seasonal energy efficiency ratio, cooling)
+            #   - energyClassCooling
+            #   - ratedHeatingCapacity (kW) – heat pump models
+            #   - scop (seasonal COP, heating) – heat pump models
+            #   - energyClassHeating – heat pump models
+
+    AirConditionerSearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+
+    AirConditionerPage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/AirConditioner"
+
+    # ------------------------------------------------------------------
+    # Televisions (Regulation (EU) 1062/2010)
+    # ------------------------------------------------------------------
+
+    Television:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - visibleScreenDiagonal (cm)
+            #   - annualEnergyConsumption (kWh)
+            #   - onModePower (W)
+
+    TelevisionSearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    TelevisionPage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/Television"
+
+    # ------------------------------------------------------------------
+    # Tumble dryers (Regulation (EU) 2023/2534)
+    # ------------------------------------------------------------------
+
+    TumbleDryer2023:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - type (vented, condenser, heat-pump, gas)
+            #   - ratedCapacity (kg)
+            #   - ratedEnergyConsumption (kWh / full cycle)
+            #   - programmeDuration (full load, minutes)
+            #   - noiseEmission (dB)
+            #   - noiseClass
+
+    TumbleDryer2023SearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    TumbleDryer2023Page:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/TumbleDryer2023"
+
+    # ------------------------------------------------------------------
+    # Space heaters (Regulation (EU) 811/2013)
+    # ------------------------------------------------------------------
+
+    SpaceHeater:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - heaterType (boiler, heat-pump, combination, etc.)
+            #   - fuelType (gas, liquid, electricity, biomass, etc.)
+            #   - ratedHeatOutput (kW)
+            #   - seasonalSpaceHeatingEnergyEfficiency (%)
+
+    SpaceHeaterSearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    SpaceHeaterPage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/SpaceHeater"
+
+    # ------------------------------------------------------------------
+    # Water heaters (Regulation (EU) 812/2013)
+    # ------------------------------------------------------------------
+
+    WaterHeater:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - fuelType (gas, liquid, electricity, solar, heat-pump, etc.)
+            #   - loadProfile (XS/S/M/L/XL/XXL/3XL per EN 16147)
+            #   - seasonalWaterHeatingEnergyEfficiency (%)
+            #   - annualElectricityConsumption (kWh)
+            #   - annualFuelConsumption (GJ)
+            #   - tankVolume (litres) – storage heaters
+
+    WaterHeaterSearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    WaterHeaterPage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/WaterHeater"
+
+    # ------------------------------------------------------------------
+    # Refrigerating appliances with direct sales function (Reg. 2019/2018)
+    # ------------------------------------------------------------------
+
+    DirectSalesRefrigeration:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - category (horizontal/semi-vertical/vertical display cabinet,
+            #               chest freezer, remote condensing cabinet)
+            #   - totalVolume (litres)
+            #   - annualEnergyConsumption (kWh)
+            #   - noiseEmission (dB)
+            #   - noiseClass
+
+    DirectSalesRefrigerationSearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    DirectSalesRefrigerationPage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/DirectSalesRefrigeration"
+
+    # ------------------------------------------------------------------
+    # Smartphones and slate tablets (Regulation (EU) 2023/1669)
+    # ------------------------------------------------------------------
+
+    SmartphoneTablet:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - deviceType (smartphone / slate tablet)
+            #   - displayDiagonal (cm)
+            #   - batteryCapacity (Wh)
+            #   - annualEnergyConsumption (kWh)
+            #   - repairabilityIndex (0–10)
+
+    SmartphoneTabletSearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    SmartphoneTabletPage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/SmartphoneTablet"
+
+    # ------------------------------------------------------------------
+    # Residential ventilation units (Regulation (EU) 1254/2014)
+    # ------------------------------------------------------------------
+
+    ResidentialVentilationUnit:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - unitType (unidirectional / bidirectional)
+            #   - ductType (single / double duct)
+            #   - maxFlowRate (m³/h)
+            #   - referenceFlowRate (m³/h)
+            #   - specificFanPower (W·s/m³)
+            #   - heatRecoveryEfficiency (%) – bidirectional only
+            #   - annualEnergyConsumption (kWh)
+
+    ResidentialVentilationUnitSearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    ResidentialVentilationUnitPage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/ResidentialVentilationUnit"
+
+    # ------------------------------------------------------------------
+    # Local space heaters (Regulation (EU) 2015/1186)
+    # ------------------------------------------------------------------
+
+    LocalSpaceHeater:
+      allOf:
+        - $ref: "#/components/schemas/BaseProduct"
+        - type: object
+          properties:
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+            # TODO: populate remaining fields from private API Excel docs.
+            # Fields visible on the public product page:
+            #   - heaterType (flueless / open-flue / room-sealed / electric)
+            #   - fuelType (gas, liquid, solid fuel, electricity, etc.)
+            #   - ratedHeatOutput (kW)
+            #   - directHeatOutput (kW)
+            #   - indirectHeatOutput (kW) – water circuit models
+            #   - seasonalEnergyEfficiency (%)
+
+    LocalSpaceHeaterSearchParams:
+      allOf:
+        - $ref: "#/components/schemas/PaginationParams"
+        - type: object
+          properties:
+            # TODO: verify exact query param names
+            energyClass:
+              $ref: "#/components/schemas/EnergyClass"
+
+    LocalSpaceHeaterPage:
+      allOf:
+        - $ref: "#/components/schemas/BasePage"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/LocalSpaceHeater"
+
+    # ------------------------------------------------------------------
+    # Base page (used by all category Page schemas above)
+    # ------------------------------------------------------------------
+
+    BasePage:
+      type: object
+      required: [data, count, total, page, pageCount]
+      properties:
+        count:
+          type: integer
+          description: Number of items in this page.
+        total:
+          type: integer
+          description: Total number of matching items across all pages.
+        page:
+          type: integer
+          description: Zero-based current page index.
+        pageCount:
+          type: integer
+          description: Total number of pages.
